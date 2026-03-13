@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+langchain
+langchain-community
+sentence-transformers
+faiss-cpu
+pymupdf
+pdfplumber
+transformers
+torch
+ollama

@@ -1,0 +1,21 @@
+# Virtual environments
+venv/
+env/
+.env
+
+# Cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data and Models
+data/
+embeddings/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
