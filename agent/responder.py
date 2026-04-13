@@ -1,20 +1,25 @@
-import ollama
+import os
+from groq import Groq
+
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+
+MODEL_NAME = "llama-3.1-8b-instant"
 
 def generate_answer(query, context, mode):
 
-    system_prompt = """
-You are a legal research assistant.
-Answer questions only using the provided legal context.
-If information is unclear, say so.
-Provide clear explanations and mention the case name if possible.
-"""
-
-    response = ollama.chat(
-        model="llama3",
+    response = client.chat.completions.create(
+        model=MODEL_NAME,
         messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": f"Context:\n{context}\n\nQuestion:\n{query}"}
-        ]
+            {
+                "role": "system",
+                "content": "You are a legal research assistant. Answer strictly based on the provided context and mention case names when possible."
+            },
+            {
+                "role": "user",
+                "content": f"Context:\n{context}\n\nQuestion:\n{query}"
+            }
+        ],
+        temperature=0.2
     )
 
-    return response["message"]["content"]
+    return response.choices[0].message.content
